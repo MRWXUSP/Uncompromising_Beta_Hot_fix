@@ -1,13 +1,12 @@
 -- 修复：幽灵推击 / 击退产生的 um_shoveentity 孤儿实体泄漏
 --
--- 2026-11 更新新增了 ghost push（init/init_ghostpowers.lua）和
--- scripts/tools/um_shoveutility.lua：
---   * DoRepel 会生成一个不可见的 um_shoveentity，用它约束被推的目标；
+-- 6.0.4 引入、6.1.0 重写。6.1.0 的 um_shoveentity 改用 updatelooper，
+-- 并新增 OnRemoveShoveEntity / UMShovePhysics 处理物理恢复，但核心漏洞仍在：
 --   * 正常结束时 UpdateRepel 通过 RemoveShoveEntity(child) 删除它；
---   * 但如果目标在击退结束前被移除 / 死亡，child 无效，UpdateRepel 只取消
---     自己的周期任务，不会删除 um_shoveentity；
---   * um_shoveentity 的 prefab 又设置了 SetDontRemoveOnSleep(true) 且
---     persists = false，于是它会作为隐形实体留在当前会话里，越积越多。
+--   * 如果目标在击退结束前被移除 / 死亡，child 无效，UpdateRepel 只移除
+--     updatelooper 的更新函数，不会删除 um_shoveentity；
+--   * um_shoveentity 仍然 persists = false，于是会作为隐形实体留在当前
+--     会话里，越积越多。
 --
 -- 这里用一个世界级周期清理（不依赖实体自身的任务，避免实体睡眠后任务暂停）
 -- 回收所有失去目标或目标已失效的 um_shoveentity。
