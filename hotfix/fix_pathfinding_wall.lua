@@ -4,7 +4,7 @@
 -- 合并成了全局的 UMAddPathfindingWalls（init/init_util.lua）。新实现会在
 -- 实体上注册 "onremove" 清理，但很多调用点是：
 --     inst:DoTaskInTime(0, UMAddPathfindingWalls)
--- 如果实体在 0 延迟任务执行前就被移除（例如 giant_tree 生成后 0~0.1 秒内
+-- 如果实体在 0 延迟任务执行前就被移除（例如 um_giant_tree 生成后 0~0.1 秒内
 -- 因“间距过近”被 Remove），回调仍会在已移除的实体上执行：
 --     * TheWorld.Pathfinder:AddWall(...) 照样写入寻路墙；
 --     * 此时 "onremove" 已经触发过，新注册的清理回调永远不会执行；

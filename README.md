@@ -1,6 +1,6 @@
 # 永不妥协测试版热修补丁 / Uncompromising Beta Hotfix
 
-> 服务端热修补丁，用于修复 [Uncompromising Mode](https://steamcommunity.com/sharedfiles/filedetails/?id=2039181790)
+> 服务端热修补丁，用于修复 [Uncompromising Mode](https://steamcommunity.com/sharedfiles/filedetails/?id=3193922031)
 > 测试版中由「递归 / 定时任务自我重排」引起的内存泄漏、实体泄漏、栈溢出与卡顿问题。
 > 每一项修复都可以在模组配置中单独开关。
 
@@ -45,7 +45,7 @@
 [UMHotfix] 已应用: woby_transform
 [UMHotfix] 已应用: immediate.ruinsstatues
 [UMHotfix] 未应用: rne_entity_leak - 当前版本未启用相关事件（无需处理）
-[UMHotfix] 加载完成（version 0.1.3）
+[UMHotfix] 加载完成（version 0.1.4）
 ```
 
 ---
@@ -69,9 +69,10 @@
   3. `randomnightevents*`、`um_pestilencecontroller`、`nymph`、`rnelevitator` 在当前
      测试版中未启用，相关补丁属于「提前修好，等系统重新上线」。若你手动启用了
      这些系统，补丁会自动接管。
-  4. 已适配 2026-12 更新（UM 6.1.0）：旧 8 项修复的目标文件未变，继续有效；
-     6.1.0 重写了 `um_shoveentity`，但目标失效时仍会留下孤儿实体，
-     击退实体清理补丁继续保留。
+  4. v0.1.4 适配 UM 6.2.1（2026-12-27），保留 v0.1.3 的 8 项修复和独立开关。
+     巨树更名为 `um_giant_tree` 后仍调用 `UMAddPathfindingWalls`，
+     月蚀龙蝇的 `PerEjectCheck` 仍调用 `TryEjectLavae`，无需更改补丁逻辑。
+     本次验证包括源码比对和离线测试，尚未在 6.2.1 中实机验证。
 
 ---
 
