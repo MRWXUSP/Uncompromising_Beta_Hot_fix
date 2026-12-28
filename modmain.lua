@@ -13,7 +13,7 @@ local G = GLOBAL
 local HF =
 {
     modname = modname,
-    version = "0.1.4",
+    version = "0.1.5",
     flags = {},
     results = {},
     verbose = GetModConfigData("verbose_log") == true,
@@ -35,6 +35,7 @@ HF.flags =
     fix_task_handle_leak = Flag("fix_task_handle_leak"),
     fix_shove_entity_leak = Flag("fix_shove_entity_leak"),
     fix_pathfinding_wall_leak = Flag("fix_pathfinding_wall_leak"),
+    fix_giant_tree_debris = GetModConfigData("fix_giant_tree_debris") == true,
 }
 
 modimport("hotfix/util")
@@ -53,5 +54,8 @@ modimport("hotfix/fix_immediate_call")
 modimport("hotfix/fix_task_handle_leak")
 modimport("hotfix/fix_shove_entity")
 modimport("hotfix/fix_pathfinding_wall")
+if HF.flags.fix_giant_tree_debris then
+    modimport("hotfix/fix_giant_tree_debris")
+end
 
 HF.log("加载完成（version %s）", HF.version)

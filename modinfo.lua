@@ -10,14 +10,14 @@ Uncompromising Beta Hotfix
 为《永不妥协》(Uncompromising Mode) 测试版提供的服务端热修补丁。
 
 修复若干由「递归 / 定时任务自我重排」造成的内存泄漏、实体泄漏、栈溢出与卡顿问题。
-每一项修复都可以在模组配置里单独开关，默认全部启用。
+原有 8 项修复默认启用。巨树分批掉落默认关闭，可在模组配置中单独启用。
 已适配 2026-12-27 更新的 UM 6.2.1。
 
 需要与 Uncompromising Mode 同时启用；本模组只有服务端需要安装。
 ]]
 
 author = "Uncompromising Hotfix (community)"
-version = "0.1.4"
+version = "0.1.5"
 
 api_version = 10
 
@@ -80,6 +80,9 @@ configuration_options =
 
     BinaryConfig("fix_pathfinding_wall_leak", "寻路墙残留",
         "修复 UMAddPathfindingWalls 在实体已被移除后仍写入寻路墙、留下永久不可通行点。", true),
+
+    BinaryConfig("fix_giant_tree_debris", "巨树分批掉落",
+        "默认关闭。启用后，砍倒巨树时立即掉落一批，随后在 1～2 秒和 4～5 秒后分批掉落。", false),
 
     BinaryConfig("verbose_log", "调试日志",
         "在服务端日志里输出每个补丁的检测与执行结果。", false),
