@@ -13,7 +13,7 @@ local G = GLOBAL
 local HF =
 {
     modname = modname,
-    version = "0.1.5",
+    version = "0.1.6",
     flags = {},
     results = {},
     verbose = GetModConfigData("verbose_log") == true,

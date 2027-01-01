@@ -11,13 +11,13 @@ Uncompromising Beta Hotfix
 
 修复若干由「递归 / 定时任务自我重排」造成的内存泄漏、实体泄漏、栈溢出与卡顿问题。
 原有 8 项修复默认启用。巨树分批掉落默认关闭，可在模组配置中单独启用。
-已适配 2026-12-27 更新的 UM 6.2.1。
+已适配 2026-12-29 更新的 UM 6.2.2。
 
 需要与 Uncompromising Mode 同时启用；本模组只有服务端需要安装。
 ]]
 
 author = "Uncompromising Hotfix (community)"
-version = "0.1.5"
+version = "0.1.6"
 
 api_version = 10
 
